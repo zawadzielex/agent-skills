@@ -6,7 +6,7 @@ An open-source collection of AI agent skills compatible with the [Agent Skills](
 
 | Skill | Version | Description | Assets |
 | :--- | :---: | :--- | :--- |
-| [`independent-auditor`](skills/independent-auditor/SKILL.md) | 2.0 | Unbiased 0–100 weighted auditor for any artifact (code, strategy, copy, UX, finance, docs) with web fact-checking, strict context isolation, and anti-loop guards (`RE-AUDIT LOCK`, 3-round cap). | `SKILL.md`, `references/examples.md`, `scripts/score_audit.py` |
+| [`independent-auditor`](skills/independent-auditor/SKILL.md) | 2.0 | Unbiased 0–100 weighted auditor for any artifact (code, strategy, copy, UX, finance, docs) with web fact-checking, strict context isolation, and anti-loop guards (`RE-AUDIT LOCK`, 3-round cap). | `SKILL.md`, `references/examples.md`, `references/usage-patterns.md`, `scripts/score_audit.py` |
 
 ## Installation
 
@@ -52,7 +52,10 @@ Invoke Independent Auditor (clean context, zero prior preferences, zero task doc
 - REFERENCE DOCUMENTS (optional): None
 ```
 
-See the full protocol and golden reports in [skills/independent-auditor/SKILL.md](skills/independent-auditor/SKILL.md) and [skills/independent-auditor/references/examples.md](skills/independent-auditor/references/examples.md).
+See the full protocol, golden reports, and real-world usage patterns in:
+* [skills/independent-auditor/SKILL.md](skills/independent-auditor/SKILL.md)
+* [skills/independent-auditor/references/examples.md](skills/independent-auditor/references/examples.md)
+* [skills/independent-auditor/references/usage-patterns.md](skills/independent-auditor/references/usage-patterns.md)
 
 ## Local Validation
 
@@ -77,7 +80,9 @@ agent-skills/
 ├── skills/
 │   └── independent-auditor/
 │       ├── SKILL.md
-│       ├── references/examples.md
+│       ├── references/
+│       │   ├── examples.md
+│       │   └── usage-patterns.md
 │       └── scripts/score_audit.py
 ├── CONTRIBUTING.md
 ├── LICENSE

@@ -125,3 +125,4 @@ Invoke Independent Auditor (clean context, zero prior preferences, zero task doc
 
 * **Deterministic Scorer (`scripts/score_audit.py`):** Stateless Python script (reads JSON from `stdin`, writes zero files to disk) that verifies weight normalization, `round_half_up`, `[CAP: P1]`, `VETO`, and comparative ranking (`--compare`).
 * **Calibration Examples (`references/examples.md`):** Golden mini-reports covering clean `PASS` (*Satisficing*), `MIX` mode with a material `P1`, and Round 2 `RE-AUDIT LOCK`.
+* **Usage Patterns (`references/usage-patterns.md`):** Real-world playbooks covering multi-file compliance audits, backend logic `[CAP: P1]` catches, hybrid deterministic + blind visual pipelines, and `score_audit.py` CLI examples.
