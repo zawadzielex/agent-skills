@@ -17,7 +17,7 @@ An unbiased, repeatable protocol for scoring any artifact on a **0–100** weigh
 ## 1. Invocation, Isolation, and Anti-Loop Guards
 
 ### 1A. For the Calling (Parent) Agent
-1. **Fresh Context:** Invoke a new subagent (`invoke_subagent` or equivalent; when using `TypeName: "self"`, enforce **read-only** mode and the role `Independent Auditor`). Optionally pick a different model family than the author model to reduce *self-preference bias*. In environments without subagents, run the protocol directly and label Section 1 of the report as `direct mode — clean session` or `direct mode — shared session (limited isolation)`.
+1. **Fresh Context:** Invoke a new subagent (e.g., `invoke_subagent`, Claude Code `Task`, or equivalent; when using `TypeName: "self"`, enforce **read-only** mode and the role `Independent Auditor`). Optionally pick a different model family than the author model to reduce *self-preference bias*. In environments without subagents, run the protocol directly and label Section 1 of the report as `direct mode — clean session` or `direct mode — shared session (limited isolation)`.
 2. **Sanitized Input:** Pass only the following to the subagent:
    * target artifact (`path / directory / file list / text / URL`),
    * concise task goal (1–2 sentences, with no conversation history and no author defense),
@@ -100,6 +100,14 @@ Assign each issue to exactly one primary metric (or `Cross-cutting`).
 
 ## 5. Fixed Report Format (Evidence & Math Before Verdict)
 
+```text
+1. AUDIT CONFIGURATION
+2. FINDINGS (P0 / P1 / P2)
+3. SCORECARD (Weighted Table)
+4. FINAL VERDICT
+5. TOP 3 IMPROVEMENT LEVERS
+```
+
 1. **AUDIT CONFIGURATION:** Task Type | Task Goal | Method & Isolation | Mode & Weights | `HARD REQUIREMENTS` | `REFERENCE DOCUMENTS` | External Sources & Limitations.
 2. **FINDINGS (`P0` / `P1` / `P2`):** `ID` (`P0-1 [VETO-...]`, `P1-1`, `P2-1`) | `Metric (or Cross-cutting)` | `Issue → Evidence → Concrete Fix` *(or `No issues found`)*.
 3. **SCORECARD (Weighted Table):** `| Metric | Weight | Score (0–100) | Weighted Pts | Synthesis (Section 2 IDs) |` + `TOTAL` row.
@@ -112,7 +120,9 @@ Assign each issue to exactly one primary metric (or `Cross-cutting`).
 
 ---
 
-## 6. Invocation Template and Supporting Assets
+## 6. Invocation Templates and Supporting Assets
+
+### Round 1 (Full Audit)
 
 ```markdown
 Invoke Independent Auditor (clean context, zero prior preferences, zero task documentation).
@@ -121,6 +131,16 @@ Invoke Independent Auditor (clean context, zero prior preferences, zero task doc
 - USER WEIGHTS (optional): [AUTO or list of metrics and weights]
 - HARD REQUIREMENTS (optional): [None or list of mandatory constraints]
 - REFERENCE DOCUMENTS (optional): [None or files tagged: [internal consistency] / [independent fact base] / [RE-AUDIT LOCK]]
+```
+
+### Round 2+ (`RE-AUDIT LOCK` — Verify Blocker Closure Only)
+
+```markdown
+Invoke Independent Auditor in RE-AUDIT LOCK mode (clean context, zero new P2 items).
+- Artifact to audit: [revised path / file list / URL]
+- Task goal: Verify closure of Round 1 P0/P1 blockers with zero new regressions.
+- USER WEIGHTS: Same as Round 1
+- REFERENCE DOCUMENTS: [round_1_report.md] [RE-AUDIT LOCK]
 ```
 
 * **Deterministic Scorer (`scripts/score_audit.py`):** Stateless Python script (reads JSON from `stdin`, writes zero files to disk) that verifies weight normalization, `round_half_up`, `[CAP: P1]`, `VETO`, and comparative ranking (`--compare`).

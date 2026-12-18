@@ -2,6 +2,12 @@
 
 This guide shows 4 battle-tested workflows for `independent-auditor` adapted into anonymized, domain-neutral examples. Use these patterns to run multi-file audits, prevent fix-loop ping-pong on high-stakes code, pair deterministic checks with blind visual judging, and verify scores with `score_audit.py`.
 
+### Contents
+1. [Pattern 1: Multi-File Content & Compliance Batch Audit](#pattern-1-multi-file-content--compliance-batch-audit-user-weights--dual-references)
+2. [Pattern 2: Backend Logic & Analytics Audit](#pattern-2-backend-logic--analytics-audit-catching-cap-p1-above-90100)
+3. [Pattern 3: Hybrid Pipeline (Deterministic + Blind Visual Judge)](#pattern-3-hybrid-pipeline-deterministic-checks--isolated-blind-visual-judge)
+4. [Pattern 4: Deterministic Scoring & A/B Ranking with `score_audit.py`](#pattern-4-deterministic-scoring--comparative-ab-ranking-with-score_auditpy)
+
 ---
 
 ## Pattern 1: Multi-File Content & Compliance Batch Audit (`USER` Weights + Dual References)
@@ -89,7 +95,9 @@ flowchart LR
 
 ## Pattern 4: Deterministic Scoring & Comparative A/B Ranking with `score_audit.py`
 
-Use `skills/independent-auditor/scripts/score_audit.py` to eliminate arithmetic drift in weighted tables, caps, and multi-variant comparisons. The script reads JSON from `stdin` and writes nothing to disk.
+Use `skills/independent-auditor/scripts/score_audit.py` to eliminate arithmetic drift in weighted tables, caps, and multi-variant comparisons. The script reads JSON from `stdin` (or `--input <file>`) and writes nothing to disk.
+
+> **Shell note:** Examples below use Bash heredocs (`<< 'EOF'`). On **Windows PowerShell**, pipe a here-string instead: `@' { ... } '@ | python skills/independent-auditor/scripts/score_audit.py`. On macOS/Linux, use `python3` if `python` is not aliased.
 
 ### A. Single Artifact Evaluation (Verifying `[CAP: P1]`)
 
