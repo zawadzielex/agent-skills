@@ -11,7 +11,7 @@ Checks:
 
 from __future__ import annotations
 
-import py_compile
+import ast
 import re
 import subprocess
 import sys
@@ -93,16 +93,16 @@ def validate() -> int:
         scripts_dir = skill_dir / "scripts"
         if scripts_dir.is_dir():
             for script in sorted(scripts_dir.glob("*.py")):
+                src = script.read_text(encoding="utf-8")
                 try:
-                    py_compile.compile(str(script), doraise=True)
-                except py_compile.PyCompileError as exc:
+                    ast.parse(src, filename=str(script))
+                except SyntaxError as exc:
                     errors.append(f"[{folder}] Syntax error in {script.name}: {exc}")
                     continue
 
-                src = script.read_text(encoding="utf-8")
                 if "--self-test" in src:
                     proc = subprocess.run(
-                        [sys.executable, str(script), "--self-test"],
+                        [sys.executable, "-B", str(script), "--self-test"],
                         capture_output=True,
                         text=True,
                         check=False,

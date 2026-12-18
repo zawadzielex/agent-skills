@@ -12,6 +12,7 @@ import argparse
 import json
 import sys
 from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
 from typing import Any
 
 VERDICT_RANK = {
@@ -385,7 +386,7 @@ def main() -> None:
         run_self_test()
         return
 
-    raw = open(args.input, encoding="utf-8").read() if args.input else sys.stdin.read()
+    raw = Path(args.input).read_text(encoding="utf-8") if args.input else sys.stdin.read()
     data = json.loads(raw)
     result = rank_variants(data["variants"]) if args.compare else evaluate_single(data)
     print(json.dumps(result, ensure_ascii=False, indent=2))
